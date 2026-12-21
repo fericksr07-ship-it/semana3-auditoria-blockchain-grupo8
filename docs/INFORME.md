@@ -4,7 +4,7 @@
 
 **Grupo 8:** Cevallos Toro, Henry Paul; Sandoval Robayo, Erick Fabian; Vallejos Tapia, Diana Carolina.
 
-**Fecha de ejecución:** 21 de diciembre de 2026 (hora de Ecuador, UTC-05:00) · **Entrega:** ZIP del repositorio · **Base:** commit `c6394b2` ("first commit") del repositorio inicial del docente.
+**Fecha de ejecución:** 21 de diciembre de 2026 (hora de Ecuador, UTC-05:00) · **Repositorio:** https://github.com/fericksr07-ship-it/semana3-auditoria-blockchain-grupo8 · **Base:** commit `c6394b2` ("first commit") del repositorio inicial del docente.
 
 > Todo el ejercicio usa una organización ficticia y **exclusivamente fondos virtuales de desarrollo** en una EVM local en memoria. No se desplegó nada en redes públicas, no se atacó ningún contrato de terceros y no se usaron claves, frases semilla ni cuentas personales.
 
