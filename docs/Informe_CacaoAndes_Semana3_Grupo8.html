@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang xml:lang>
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Informe CacaoAndes Semana 3 - Grupo 8</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+body{max-width:980px;margin:24px auto;padding:0 18px}</style>
+  <style type="text/css">body{font-family:"DejaVu Sans",Arial,sans-serif;font-size:10.5pt;line-height:1.45;color:#111}
+h1{font-size:20pt;border-bottom:2px solid #333;padding-bottom:4px}
+h2{font-size:14.5pt;margin-top:22px;border-bottom:1px solid #999;padding-bottom:2px;page-break-after:avoid}
+h3{font-size:12pt;page-break-after:avoid}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:9pt;page-break-inside:auto}
+tr{page-break-inside:avoid}
+th,td{border:1px solid #999;padding:4px 6px;vertical-align:top}
+th{background:#e8e8e8}
+code{font-family:"DejaVu Sans Mono",monospace;font-size:8.5pt;background:#f2f2f2;padding:0 2px;word-break:break-all}
+pre{background:#f2f2f2;padding:8px;font-size:8.5pt;overflow-wrap:anywhere;white-space:pre-wrap}
+pre code{background:none}
+blockquote{border-left:3px solid #888;margin-left:0;padding-left:10px;color:#333}
+</style>
+</head>
+<body>
+
+<h1 id="informe-de-auditoría-y-protección-integral-de-la-bóveda-de-garantías">Informe
+de auditoría y protección integral de la bóveda de garantías</h1>
+<p><strong>Caso:</strong> CacaoAndes · <strong>Materia:</strong>
+Seguridad Blockchain y Smart Contracts (MCIB-C), Maestría en
+Ciberseguridad, UIDE · <strong>Semana 3</strong></p>
+<p><strong>Grupo 8:</strong> Cevallos Toro, Henry Paul; Sandoval Robayo,
+Erick Fabian; Vallejos Tapia, Diana Carolina.</p>
+<p><strong>Fecha de ejecución:</strong> 21 de diciembre de 2026 (hora de
+Ecuador, UTC-05:00) · <strong>Entrega:</strong> ZIP del repositorio ·
+<strong>Base:</strong> commit <code>c6394b2</code> (&quot;first commit&quot;) del
+repositorio inicial del docente.</p>
+<blockquote>
+<p>Todo el ejercicio usa una organización ficticia y
+<strong>exclusivamente fondos virtuales de desarrollo</strong> en una
+EVM local en memoria. No se desplegó nada en redes públicas, no se atacó
+ningún contrato de terceros y no se usaron claves, frases semilla ni
+cuentas personales.</p>
+</blockquote>
+<hr />
+<h2 id="1-decisión-propuesta">1. Decisión propuesta</h2>
+<p><strong>Recomendación: no autorizar ninguna operación empresarial con
+la bóveda; continuar el piloto únicamente en el laboratorio local con
+<code>BovedaSegura</code>, bajo las condiciones de la sección
+10.</strong> La versión corregida supera las 53 comprobaciones del caso
+y las 61 pruebas automáticas, pero eso demuestra que se corrigieron los
+tres defectos conocidos y que las funciones legítimas siguen
+disponibles; no demuestra que el módulo sea seguro para operar con
+fondos reales.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Clase</th>
+<th>Contenido</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Hechos comprobados</strong> (con evidencia)</td>
+<td>La versión vulnerable pierde el respaldo por reentrada: un receptor
+que aportó 0,8 recibe 4,0 y la víctima conserva 3,2 sin respaldo. Una
+cuenta externa pausa la bóveda vulnerable y se acepta un depósito cero.
+En <code>BovedaSegura</code> esos tres defectos no se reproducen; el
+receptor recupera solo 0,8; un fallo del receptor revierte todo; la
+víctima recupera 3,2 tras pausa y reanudación; las propiedades de
+contabilidad se cumplen en cada paso de la regresión. Las políticas T4 a
+T7 deciden como exige <code>docs/CONTRATO.md</code> y pasan las 53
+comprobaciones del caso (A, O, D, M y B).</td>
+</tr>
+<tr class="even">
+<td><strong>Hipótesis y supuestos</strong></td>
+<td>Que dos nombres de proveedor sean independientes de verdad; que el
+checkpoint se custodie fuera del alcance de quien pueda tocar la
+bitácora; que el administrador y seguridad sean personas e
+infraestructuras distintas; que el frontend real se comporte como la
+solicitud ficticia validada.</td>
+</tr>
+<tr class="odd">
+<td><strong>Riesgos pendientes</strong></td>
+<td>Administración de roles sin multifirma ni demora; valoración sin
+controles dentro del contrato; frontend, RPC y wallet fuera de alcance;
+monitor sin persistencia ni tratamiento de reorganizaciones; nonce y
+vencimiento sin consumo ni aplicación en Solidity.</td>
+</tr>
+<tr class="even">
+<td><strong>Quién autorizaría</strong></td>
+<td>El comité del consorcio, tras revisión independiente, dos
+aprobaciones documentadas y una demora ordinaria de 24 horas (propuesta
+de gobierno; <strong>no</strong> implementada con multifirma ni
+<em>timelock</em>).</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="2-alcance-y-procedencia">2. Alcance y procedencia</h2>
+<p><strong>Componentes revisados:</strong>
+<code>BovedaVulnerable.sol</code>, <code>BovedaSegura.sol</code>,
+<code>ReceptoresDePrueba.sol</code> (<code>ReceptorDePrueba</code>,
+<code>ReceptorQueRechaza</code>) y las cuatro políticas JavaScript de
+<code>src/actividad.mjs</code> (oráculos, solicitudes, monitor y
+bitácora). Datos: <code>datos/caso.json</code> y
+<code>datos/escenarios.json</code>.</p>
+<p><strong>Entorno comprobado</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Elemento</th>
+<th>Versión o valor</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Node.js / npm</td>
+<td>v26.14.0 / 11.21.3 (Windows, PowerShell). El README pide Node 24; se
+usó v26.14.0 y todas las comprobaciones pasaron, pero la reproducción
+oficial es con Node 24.</td>
+</tr>
+<tr class="even">
+<td>Compilador</td>
+<td>solc 0.8.30, objetivo EVM <code>shanghai</code></td>
+</tr>
+<tr class="odd">
+<td>Hardhat / ethers</td>
+<td>3.0.9 / 6.15.0</td>
+</tr>
+<tr class="even">
+<td>OpenZeppelin Contracts</td>
+<td>5.4.0 (<code>AccessControl</code>, <code>Pausable</code>,
+<code>ReentrancyGuard</code>)</td>
+</tr>
+<tr class="odd">
+<td>Red</td>
+<td><code>aula</code>: <code>edr-simulated</code>, chainId 31337, en
+memoria, sin RPC externo</td>
+</tr>
+<tr class="even">
+<td>Instalación</td>
+<td><code>npm ci --ignore-scripts</code> desde el
+<code>package-lock.json</code> incluido</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Huellas SHA-256 de las fuentes revisadas</strong> (por si no
+se usa git):</p>
+<table>
+<thead>
+<tr class="header">
+<th>Archivo</th>
+<th>SHA-256</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>contracts/BovedaSegura.sol</code> (con T1–T3)</td>
+<td><code>5c1ef84d85729befd761c9808d76c5c65ab4095f5851007222e8ee9ecaa86dbf</code></td>
+</tr>
+<tr class="even">
+<td><code>contracts/BovedaVulnerable.sol</code></td>
+<td><code>bcafe79155fead5ce54ea2f8797283970e6571dc03cd3438349e73b770767a81</code></td>
+</tr>
+<tr class="odd">
+<td><code>contracts/ReceptoresDePrueba.sol</code></td>
+<td><code>c9c3cd808b568ba6666c8fb8ac2fb9b1a6ac9b02772f317c6f30676863d265ab</code></td>
+</tr>
+<tr class="even">
+<td><code>src/actividad.mjs</code> (con T4–T7)</td>
+<td><code>bece6c277085813734294efa35126bd919a50a417d0f3ca28c41393d861c07e8</code></td>
+</tr>
+<tr class="odd">
+<td><code>datos/escenarios.json</code></td>
+<td><code>68658edf071807031659d6fcc789d62f4e2a03e3f314e37f4ae895471811f612</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Estado inicial comprobado</strong> (salida de consola de la
+primera ejecución, antes de desarrollar T1 a T7): diagnóstico correcto
+con 8 de 8 pruebas base; recorrido inicial con <strong>4 correctas, 49
+pendientes y 0 errores</strong>, código de salida 1. Ese resultado
+identificaba las tareas por desarrollar y no era una falla de
+instalación.</p>
+<p><strong>Delimitación.</strong> El alcance técnico son dos bóvedas
+locales, receptores de prueba y cuatro políticas. Las direcciones de las
+solicitudes y del monitor son ficticias (<code>0x…65</code> a
+<code>0x…6c</code>) y distintas de las cuentas efímeras que genera la
+EVM en cada sesión. Los precios, las solicitudes y los seis eventos son
+<strong>entradas preparadas</strong>.</p>
+<p><strong>No se evaluó:</strong> plataforma productiva, wallet
+conectada, frontend real, RPC externo, protocolo crediticio desplegado,
+mercado real ni préstamos flash reales, upgrades o proxies, nonces y
+vencimientos dentro de Solidity, ni un monitor conectado a una red. Esto
+no es una auditoría exhaustiva ni una autorización de despliegue.</p>
+<hr />
+<h2 id="3-activos-actores-y-fronteras-de-confianza">3. Activos, actores
+y fronteras de confianza</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Elemento</th>
+<th>Descripción</th>
+<th>Capacidad / control</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Fondos virtuales</strong></td>
+<td>ETH de desarrollo (1.000 por cuenta,
+<code>hardhat.config.js</code>)</td>
+<td>Sin valor real</td>
+</tr>
+<tr class="even">
+<td><strong>Saldos y obligaciones</strong></td>
+<td><code>saldos[cuenta]</code> y <code>totalObligaciones</code> en cada
+bóveda</td>
+<td>Deben cumplir: obligaciones = suma de saldos incluidos y balance ≥
+obligaciones</td>
+</tr>
+<tr class="odd">
+<td><strong>Administración</strong>
+(<code>DEFAULT_ADMIN_ROLE</code>)</td>
+<td>Cuenta 0 de la EVM</td>
+<td>Concede y revoca roles; <strong>no</strong> pausa por sí misma</td>
+</tr>
+<tr class="even">
+<td><strong>Seguridad</strong> (<code>PAUSADOR</code>)</td>
+<td>Cuenta 1</td>
+<td>Pausa y reanuda; <strong>no</strong> puede concederse administración
+(A15)</td>
+</tr>
+<tr class="odd">
+<td><strong>Víctima / cliente / externo</strong></td>
+<td>Cuentas 2, 3 y 4</td>
+<td>Depositan y retiran; el externo no tiene rol</td>
+</tr>
+<tr class="even">
+<td><strong>Receptores</strong></td>
+<td><code>ReceptorDePrueba</code>, <code>ReceptorQueRechaza</code></td>
+<td>Contratos que reciben ETH y pueden reentrar o rechazar</td>
+</tr>
+<tr class="odd">
+<td><strong>Política de valoración</strong></td>
+<td>Dos fuentes, 8 decimales, 60 s, 10 %</td>
+<td>Información de confianza del ejercicio</td>
+</tr>
+<tr class="even">
+<td><strong>Política de DApp</strong></td>
+<td>Origen <code>http://localhost:5600</code>, red 31337, token,
+spender, límites</td>
+<td>Configuración confiable</td>
+</tr>
+<tr class="odd">
+<td><strong>Monitor y bitácora</strong></td>
+<td>Seis eventos sintéticos, checkpoint</td>
+<td>El checkpoint es un testigo confiable del ejercicio</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Fronteras de confianza:</strong> (1) usuario ↔︎ frontend; (2)
+frontend ↔︎ wallet/proveedor (EIP-1193); (3) proveedor ↔︎ nodo RPC; (4)
+bóveda ↔︎ receptores externos (la llamada con ETH cede el control); (5)
+bóveda ↔︎ fuentes de precio; (6) monitor ↔︎ bitácora ↔︎ checkpoint; (7)
+administración de roles ↔︎ el resto del equipo. Las fronteras 1 a 3, 5 y
+7 solo se modelan con datos preparados o con una separación inicial de
+cuentas.</p>
+<hr />
+<h2 id="4-hallazgos-de-la-versión-vulnerable">4. Hallazgos de la versión
+vulnerable</h2>
+<p>Escala usada: <strong>Crítica / Alta / Media / Baja</strong>,
+combinando probabilidad (precondiciones y costo del atacante) e impacto
+(respaldo, disponibilidad, integridad de registros) <strong>en las
+condiciones del caso</strong>, sin asignar automáticamente la categoría
+más alta.</p>
+<h3 id="h1-reentrada-en-el-retiro-bovedavulnerableretirartodo">H1.
+Reentrada en el retiro (<code>BovedaVulnerable.retirarTodo</code>)</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Campo</th>
+<th>Análisis</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Identificador y título</strong></td>
+<td>H1, extracción de fondos por reentrada en el retiro</td>
+</tr>
+<tr class="even">
+<td><strong>Archivo y función</strong></td>
+<td><code>contracts/BovedaVulnerable.sol</code>,
+<code>retirarTodo()</code></td>
+</tr>
+<tr class="odd">
+<td><strong>Precondiciones</strong></td>
+<td>Existen fondos de otros usuarios en la bóveda; el atacante controla
+un contrato con <code>receive()</code> que vuelve a llamar a
+<code>retirarTodo()</code>; basta un depósito pequeño. No requiere
+privilegios.</td>
+</tr>
+<tr class="even">
+<td><strong>Reproducción local</strong></td>
+<td>Víctima deposita 3,2. <code>ReceptorDePrueba.iniciar()</code>
+deposita 0,8 y llama a <code>retirarTodo()</code>. La bóveda lee el
+saldo (0,8), envía ETH con <code>call</code> <strong>antes</strong> de
+poner el saldo en cero, el <code>receive()</code> reentra, ve otra vez
+0,8 y repite mientras la bóveda tenga fondos (límite didáctico de 10
+callbacks). Prueba <strong>A01</strong>; recibo &quot;Reentrada vulnerable&quot;
+(bloque 5, estatus 1).</td>
+</tr>
+<tr class="odd">
+<td><strong>Impacto probado</strong></td>
+<td>Balance de la bóveda: 3,2 → 0. El receptor recibió
+<strong>4,0</strong> habiendo aportado <strong>0,8</strong>. La víctima
+conserva <code>saldos = 3,2</code> y ningún ETH que lo respalde: pérdida
+del respaldo de las obligaciones.</td>
+</tr>
+<tr class="even">
+<td><strong>Severidad y fundamento</strong></td>
+<td><strong>CRÍTICA.</strong> Probabilidad alta (sin privilegios, costo
+mínimo, repetible) e impacto alto (compromete el respaldo de todos los
+titulares, y el estado interno sigue mostrando obligaciones que ya no se
+pueden pagar). Es la única de las tres que mueve fondos.</td>
+</tr>
+<tr class="odd">
+<td><strong>Corrección aplicada</strong></td>
+<td><code>BovedaSegura.retirarTodo</code> sigue
+Comprobaciones–Efectos–Interacciones: valida saldo, <strong>pone
+<code>saldos[msg.sender] = 0</code> y reduce
+<code>totalObligaciones</code> antes</strong> de la llamada externa,
+comprueba el resultado de <code>call</code>
+(<code>TransferenciaFallida</code>) y emite <code>Retiro</code> solo si
+se completó. <code>nonReentrant</code> actúa como segunda defensa.</td>
+</tr>
+<tr class="even">
+<td><strong>Prueba y evidencia posterior</strong></td>
+<td>A06 (retiro legítimo), A07 (segundo retiro rechazado:
+<code>SinSaldo</code>), <strong>A08</strong> (callback que absorbe el
+bloqueo: el receptor recupera solo 0,8; durante el callback
+<code>saldoDuranteCallback = 0</code> y obligaciones = 3,2),
+<strong>A09</strong> (callback que propaga el fallo: revierte todo),
+<strong>A10</strong> (receptor que rechaza ETH conserva su derecho), A16
+(doce pasos). Recibo &quot;Callback bloqueado y retiro propio permitido&quot;
+(bloque 8, 2 eventos).</td>
+</tr>
+<tr class="odd">
+<td><strong>Riesgo residual</strong></td>
+<td>ETH forzado por vías ajenas al depósito (p. ej.
+<code>selfdestruct</code>) puede dejar balance &gt; obligaciones: por
+eso la propiedad es <em>balance ≥ obligaciones</em> y no igualdad. Las
+integraciones futuras con otros contratos exigen modelar secuencias
+entre contratos. La regresión de 12 pasos es determinista, no
+<em>fuzzing</em> exhaustivo.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="h2-pausa-y-reanudación-sin-autorización-bovedavulnerablepausar--reanudar">H2.
+Pausa y reanudación sin autorización
+(<code>BovedaVulnerable.pausar</code> / <code>reanudar</code>)</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Campo</th>
+<th>Análisis</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Identificador y título</strong></td>
+<td>H2, control de acceso ausente en pausa y reanudación</td>
+</tr>
+<tr class="even">
+<td><strong>Archivo y función</strong></td>
+<td><code>contracts/BovedaVulnerable.sol</code>, <code>pausar()</code> y
+<code>reanudar()</code></td>
+</tr>
+<tr class="odd">
+<td><strong>Precondiciones</strong></td>
+<td>Ninguna: cualquier cuenta externa puede llamar a ambas
+funciones.</td>
+</tr>
+<tr class="even">
+<td><strong>Reproducción local</strong></td>
+<td><code>exito(v, &#39;pausar&#39;, [], externo)</code> y
+<code>v.pausado() == true</code>. Prueba <strong>A02</strong>.</td>
+</tr>
+<tr class="odd">
+<td><strong>Impacto probado</strong></td>
+<td>Se bloquean depósitos y retiros (<code>require(!pausado)</code>); no
+se pierden fondos. <strong>Agravante:</strong> como
+<code>reanudar()</code> también es pública, un atacante puede reabrir la
+bóveda tras una contención por seguridad y seguir explotando H1.</td>
+</tr>
+<tr class="even">
+<td><strong>Severidad y fundamento</strong></td>
+<td><strong>MEDIA aislada</strong> (afecta la disponibilidad, es
+reversible y no mueve fondos); <strong>sube a ALTA por encadenamiento
+con H1</strong>, porque neutraliza el procedimiento de contención.</td>
+</tr>
+<tr class="odd">
+<td><strong>Corrección aplicada</strong></td>
+<td><code>_comprobarPausador()</code> usa
+<code>_checkRole(PAUSADOR)</code> de AccessControl y la invocan
+<code>pausar()</code> y <code>reanudar()</code> antes de cambiar estado.
+Revierte con <code>AccessControlUnauthorizedAccount</code>. El
+constructor separa administración y seguridad.</td>
+</tr>
+<tr class="even">
+<td><strong>Prueba y evidencia posterior</strong></td>
+<td><strong>A11</strong> (externo no pausa), <strong>A12</strong>
+(externo no reanuda), A13 (pausa legítima bloquea depósitos y retiros),
+A14 (reanudación permite recuperar el depósito), <strong>A15</strong>
+(seguridad no puede concederse administración). Recibos &quot;Pausa no
+autorizada rechazada&quot; (bloque 9, estatus 0, sin eventos), &quot;Contención
+por seguridad&quot; y &quot;Recuperación autorizada&quot;.</td>
+</tr>
+<tr class="odd">
+<td><strong>Riesgo residual</strong></td>
+<td>El administrador puede conceder <code>PAUSADOR</code> a cualquier
+cuenta y revocarlo; no hay multifirma ni demora. La pausa de seguridad
+es inmediata por diseño; no revierte transferencias previas.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="h3-depósito-de-importe-cero-bovedavulnerabledepositar">H3.
+Depósito de importe cero (<code>BovedaVulnerable.depositar</code>)</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Campo</th>
+<th>Análisis</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Identificador y título</strong></td>
+<td>H3, ausencia de validación del importe</td>
+</tr>
+<tr class="even">
+<td><strong>Archivo y función</strong></td>
+<td><code>contracts/BovedaVulnerable.sol</code>,
+<code>depositar()</code></td>
+</tr>
+<tr class="odd">
+<td><strong>Precondiciones</strong></td>
+<td>Cualquier cuenta con gas para la transacción.</td>
+</tr>
+<tr class="even">
+<td><strong>Reproducción local</strong></td>
+<td><code>depositar()</code> con <code>msg.value = 0</code> se acepta
+(estatus 1). Prueba <strong>A03</strong>.</td>
+</tr>
+<tr class="odd">
+<td><strong>Impacto probado</strong></td>
+<td>No hay pérdida de fondos ni cambio de saldos (<code>saldos</code> y
+<code>totalObligaciones</code> quedan en 0). El impacto es de calidad:
+incumple el requisito del piloto, genera transacciones sin actividad
+económica y, en una versión con eventos, produciría registros que
+aparentan actividad. Observación: la versión vulnerable <strong>no emite
+ningún evento</strong>, así que el comentario del contrato sobre &quot;el
+evento&quot; no se puede comprobar en el código; esa ausencia, en sí misma,
+dificulta el monitoreo.</td>
+</tr>
+<tr class="even">
+<td><strong>Severidad y fundamento</strong></td>
+<td><strong>BAJA.</strong> Probabilidad alta pero impacto bajo: no
+compromete respaldo ni disponibilidad.</td>
+</tr>
+<tr class="odd">
+<td><strong>Corrección aplicada</strong></td>
+<td><code>BovedaSegura.depositar</code> rechaza
+<code>msg.value == 0</code> con <code>CantidadCero</code>, usa
+<code>msg.value</code> (nunca un importe declarado), incrementa saldo y
+obligaciones y emite <code>Deposito</code>.</td>
+</tr>
+<tr class="even">
+<td><strong>Prueba y evidencia posterior</strong></td>
+<td><strong>A04</strong> (depósito registra saldo, obligación y evento),
+<strong>A05</strong> (cero revierte sin alterar obligaciones).</td>
+</tr>
+<tr class="odd">
+<td><strong>Riesgo residual</strong></td>
+<td><code>maximoDeposito</code> es una política de interfaz, no un
+límite del contrato; un cliente puede depositar más llamando
+directamente al contrato.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="5-regresión-e-invariantes">5. Regresión e invariantes</h2>
+<p><strong>Propiedades del comité.</strong> (P1)
+<code>totalObligaciones</code> = suma de los saldos de los titulares
+incluidos en la prueba; (P2) balance de la bóveda ≥
+<code>totalObligaciones</code>. No se exige igualdad universal porque un
+contrato puede recibir ETH por vías distintas del depósito.</p>
+<p><strong>Secuencia de reentrada y estado observado en el callback
+(A08).</strong> La víctima tiene 3,2 registrados. El receptor deposita
+0,8 (obligaciones 4,0) y llama a <code>retirarTodo()</code>. Antes de
+enviar ETH la bóveda deja <code>saldos[receptor] = 0</code> y
+obligaciones = 3,2. En el callback, el receptor lee
+<code>saldoDuranteCallback = 0</code> y
+<code>obligacionesDuranteCallback = 3,2</code> (el estado ya es
+consistente) y su reintento revierte por <code>nonReentrant</code>. Como
+este receptor <strong>absorbe</strong> el bloqueo
+(<code>try/catch</code>), el retiro termina y recupera exactamente 0,8;
+<code>bloqueos = 1</code>. Con el receptor que <strong>propaga</strong>
+el fallo (A09) revierte toda la transacción: el estado queda idéntico al
+anterior y <code>recibido = 0</code>.</p>
+<p><strong>Receptor que rechaza ETH (A10).</strong> La llamada de pago
+falla, <code>retirarTodo</code> revierte con
+<code>TransferenciaFallida</code> y la reversión completa
+<strong>restaura</strong> saldo y obligaciones: el derecho de retiro se
+conserva (activos = obligaciones = suma = 0,8).</p>
+<p><strong>Estado antes y después (sesión local,
+<code>demostracion.json</code>):</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Momento</th>
+<th style="text-align: right;">Balance</th>
+<th style="text-align: right;">Obligaciones</th>
+<th style="text-align: right;">Saldo de la víctima</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Vulnerable, antes</td>
+<td style="text-align: right;">3,2</td>
+<td style="text-align: right;">3,2</td>
+<td style="text-align: right;">3,2</td>
+</tr>
+<tr class="even">
+<td>Vulnerable, después de la reentrada</td>
+<td style="text-align: right;"><strong>0</strong></td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;"><strong>3,2 sin respaldo</strong></td>
+</tr>
+<tr class="odd">
+<td>Corregida, tras el callback</td>
+<td style="text-align: right;">3,2</td>
+<td style="text-align: right;">3,2</td>
+<td style="text-align: right;">3,2</td>
+</tr>
+<tr class="even">
+<td>Corregida, final (pausa → reanudación → retiro)</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0 (la víctima recuperó 3,2)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Pausa.</strong> En pausa se rechazan depósitos y retiros con
+<code>EnforcedPause</code> (A13); los fondos no se mueven y la
+invariante se conserva. La reanudación por seguridad permite el retiro
+legítimo (A14). Una pausa <strong>no</strong> revierte transferencias
+anteriores: en la versión vulnerable los 4,0 ya habían salido.</p>
+<p><strong>Secuencia determinista de doce pasos (A16).</strong> Dos
+usuarios alternan depósitos crecientes (0,01 a 0,12) y retiran cada tres
+pasos (pasos 3, 6, 9 y 12). Tras <strong>cada</strong> operación se
+compara obligaciones, suma de saldos y activos; el cierre deja 0,11 con
+las tres cifras iguales. Es una regresión <strong>determinista</strong>:
+cubre ese recorrido, no todos los estados posibles.</p>
+<p><strong>Límite de la cobertura.</strong> Las 53 comprobaciones del
+caso y las 8 de entorno verifican los comportamientos exigidos, pero no
+se ejecutó un control de mutaciones (introducir defectos deliberados
+para ver si las pruebas los detectan). Por eso no se afirma que detecten
+cualquier defecto: por ejemplo, la regresión de doce pasos es una
+secuencia determinista, no un recorrido exhaustivo ni
+<em>fuzzing</em>.</p>
+<hr />
+<h2 id="6-dependencias-y-valoración-t4">6. Dependencias y valoración
+(T4)</h2>
+<p><strong>Reglas aplicadas (enteros de 8 decimales, BigInt).</strong>
+Orden: activo y arreglo → reloj y spot → cada fuente (conocida y no
+repetida, escala, vigencia, precio) → al menos <strong>dos grupos de
+proveedor distintos según la política</strong> (QUORUM; el grupo lo fija
+la política, no un campo de la fuente) → desacuerdo entre fuentes →
+desviación del spot. Con 250,00000000 en ambas fuentes, antigüedad de 10
+s y spot 250: <strong>OK, referencia 250</strong>.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Control</th>
+<th>Regla</th>
+<th>Frontera</th>
+<th>Prueba</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Vigencia</td>
+<td><code>actualizado</code> entero positivo, no futuro, edad ≤ 60
+s</td>
+<td>60 s se acepta; 61 s y futuro no</td>
+<td>O02, O03, O09</td>
+</tr>
+<tr class="even">
+<td>Desacuerdo</td>
+<td><code>(mayor − menor)·10000 ≤ menor·1000</code></td>
+<td>10 % exacto se acepta</td>
+<td>O09</td>
+</tr>
+<tr class="odd">
+<td>Desviación del spot</td>
+<td><code>abs(spot − media)·10000 ≤ media·1000</code></td>
+<td>+10 % exacto OK; +1 unidad → <code>DESVIACION</code></td>
+<td>O09</td>
+</tr>
+<tr class="even">
+<td>Independencia</td>
+<td>Dos nombres del mismo proveedor no cuentan como dos</td>
+<td><code>QUORUM</code> antes de promediar</td>
+<td>O07</td>
+</tr>
+<tr class="odd">
+<td>Formato</td>
+<td>Cadena decimal canónica, positiva, ≤ uint256</td>
+<td><code>0</code>, <code>-1</code>, <code>1.5</code>, <code>01</code> →
+<code>PRECIO</code></td>
+<td>O04</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Cálculo ilustrativo</strong> (100 unidades de garantía,
+factor 50 %, precio con 8 decimales): crédito = 100 × 250 × 0,5 =
+<strong>12.500</strong> con la referencia; con el spot alterado de 450
+resultaría 100 × 450 × 0,5 = <strong>22.500</strong>, un <strong>80
+%</strong> más (diferencia de 200 sobre 250). La política bloquea ese
+dato por <code>DESVIACION</code> (80 % &gt; 10 %).</p>
+<p><strong>Por qué la liquidez temporal amplifica y no
+justifica.</strong> Un préstamo flash da capital momentáneo para mover
+un precio <em>spot</em> en un mercado delgado; es un
+<strong>amplificador</strong> de una debilidad que ya existe (depender
+de un precio manipulable en la misma transacción), no su causa. La
+decisión de aceptación depende solo de lote, política y reloj: con
+<code>liquidezTemporal</code> de 1 o de 1.000.000.000 el resultado es
+idéntico (<strong>O10</strong>, <code>DESVIACION</code>). Más capital
+puede abaratar la manipulación, pero <strong>no convierte un dato
+rechazado en aceptable</strong>. El ejercicio no reproduce un mercado ni
+implementa un préstamo flash.</p>
+<p><strong>Dónde se aplicarían controles equivalentes en una integración
+real</strong> (no implementados aquí en Solidity): en el contrato o
+adaptador que consume el precio y antes de modificar garantías o deuda:
+vigencia y latido máximos, desviación frente a otra fuente o a un
+promedio temporal, rechazo de precios en la misma transacción que movió
+el mercado, profundidad mínima de liquidez, límites por bloque y por
+usuario, y cierre automático (<em>circuit breaker</em>) hacia una pausa.
+Qué evidencia permitiría confiar: documentación de los proveedores y de
+sus decimales, pruebas de independencia operativa, historial de latidos
+y de desviaciones, y pruebas con precios extremos. La asignación de
+proveedores del ejercicio es información de confianza: dos nombres no
+demuestran independencia real.</p>
+<hr />
+<h2 id="7-solicitudes-y-permisos-t5">7. Solicitudes y permisos (T5)</h2>
+<p><code>validarSolicitud</code> es una función pura: no firma, no
+demuestra identidad, no garantiza ejecución y <strong>no consume
+nonces</strong>. Decodifica el calldata con
+<code>ABI_SOLICITUD.parseTransaction</code> y exige que su
+recodificación reproduzca los bytes recibidos (rechaza selectores
+desconocidos y bytes sobrantes). Los importes son cadenas decimales
+canónicas procesadas con <strong>BigInt</strong>: 100000000000000001 wei
+conserva su precisión (D10), algo que <code>Number</code> perdería.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Caso</th>
+<th>Entrada</th>
+<th>Decisión</th>
+<th>Prueba</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Depósito legítimo</td>
+<td>0,1 ETH a la bóveda, intención coherente</td>
+<td><strong>OK</strong> (resumen en cadenas)</td>
+<td>D01</td>
+</tr>
+<tr class="even">
+<td>Aprobación acotada</td>
+<td><code>approve</code> del token al spender previsto, 100 tokens</td>
+<td><strong>OK</strong></td>
+<td>D02</td>
+</tr>
+<tr class="odd">
+<td>Origen parecido</td>
+<td><code>http://localhost.seguro-ejemplo.test</code></td>
+<td><code>ORIGEN</code></td>
+<td>D03</td>
+</tr>
+<tr class="even">
+<td>Otra red</td>
+<td>chainId 1</td>
+<td><code>RED</code></td>
+<td>D04</td>
+</tr>
+<tr class="odd">
+<td>Otra cuenta</td>
+<td>cuenta ≠ esperada</td>
+<td><code>CUENTA</code></td>
+<td>D05</td>
+</tr>
+<tr class="even">
+<td>Otro destino</td>
+<td>destino no previsto</td>
+<td><code>DESTINO</code></td>
+<td>D06</td>
+</tr>
+<tr class="odd">
+<td>Secretos</td>
+<td>campo <code>mnemonic</code> anidado</td>
+<td><code>SECRETOS</code></td>
+<td>D07</td>
+</tr>
+<tr class="even">
+<td>Vencida</td>
+<td><code>vence = ahora</code></td>
+<td><code>VENCIDA</code></td>
+<td>D08</td>
+</tr>
+<tr class="odd">
+<td>Aprobación ilimitada</td>
+<td><code>approve(spender, 2²⁵⁶−1)</code> aunque la etiqueta diga
+acotada</td>
+<td><code>APROBACION</code></td>
+<td>D09</td>
+</tr>
+<tr class="even">
+<td>Nonce usado</td>
+<td><code>UTILIZADO-01</code></td>
+<td><code>NONCE</code></td>
+<td>D11</td>
+</tr>
+<tr class="odd">
+<td>Intención ≠ calldata</td>
+<td>calldata retira, la etiqueta dice depositar</td>
+<td><code>INTENCION</code></td>
+<td>D12</td>
+</tr>
+<tr class="even">
+<td>Calldata ajeno</td>
+<td><code>0xdeadbeef</code> o bytes sobrantes</td>
+<td><code>DATOS</code></td>
+<td>D13</td>
+</tr>
+<tr class="odd">
+<td>Cambio de cuenta o red</td>
+<td>la política posterior ya no coincide con el contexto</td>
+<td>rechazo</td>
+<td>D14</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Qué aporta decodificar y usar BigInt.</strong> La decisión se
+toma sobre lo que el contrato ejecutaría (selector, argumentos, destino
+y valor), no sobre nombres de acciones enviados por el frontend; y los
+importes grandes no se redondean.</p>
+<p><strong>Persistencia del nonce y revalidación.</strong> Una
+aplicación real tendría que guardar el nonce como usado de forma atómica
+(por ejemplo, en una base de datos con restricción de unicidad o en un
+mapa del contrato), marcarlo solo al autorizar la firma, y
+<strong>volver a validar inmediatamente antes de pedir la
+firma</strong>: cuenta y red pueden cambiar por los eventos
+<code>accountsChanged</code> y <code>chainChanged</code> del proveedor
+(EIP-1193), el tiempo avanza y otra pestaña pudo usar el nonce. El
+vencimiento tampoco se aplica en los métodos Solidity de la bóveda.</p>
+<p><strong>Qué no reemplaza esta política:</strong> la pantalla de la
+wallet y la lectura humana de la transacción (firma a ciegas), las
+protecciones del dominio y del <em>hosting</em> del frontend, la
+validación de la respuesta del RPC, los límites dentro del contrato y
+los tokens con permisos reales (<code>approve</code> real al spender,
+revocaciones y límites en el token).</p>
+<hr />
+<h2 id="8-alertas-y-evidencia-del-monitor-t6-y-t7">8. Alertas y
+evidencia del monitor (T6 y T7)</h2>
+<p><strong>Eventos y alertas.</strong> Los seis eventos son sintéticos y
+normalizados; la cabeza preparada es 120 (todos tienen ≥ 3
+confirmaciones).</p>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: right;">#</th>
+<th style="text-align: right;">Bloque</th>
+<th>Evento</th>
+<th>Actor</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">100</td>
+<td><code>RolConcedido</code> OPERADOR</td>
+<td>administrador</td>
+<td>Sin alerta (concesión operativa legítima)</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">101</td>
+<td><code>Pausa</code></td>
+<td>pausador conocido</td>
+<td><strong>PAUSA</strong>, MEDIA</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">102</td>
+<td><code>Transferencia</code> 250</td>
+<td>—</td>
+<td>Sin alerta (≤ umbral 1000)</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">103</td>
+<td><code>Actualizacion</code></td>
+<td><code>0x…6c</code></td>
+<td><strong>ACTUALIZACION_NO_APROBADA</strong>, CRÍTICA (el cambio
+aprobado es de <code>0x…6b</code>, tx <code>0x…32</code>, bloques
+100–104)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">105</td>
+<td><code>RolConcedido</code> ADMIN</td>
+<td><code>0x…6c</code> (no es el administrador)</td>
+<td><strong>ESCALAMIENTO</strong>, CRÍTICA</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">106</td>
+<td><code>Transferencia</code> 1500</td>
+<td>—</td>
+<td><strong>TRANSFERENCIA_ALTA</strong>, ALTA (&gt; 1000)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Incidente.</strong> La actualización no aprobada (bloque 103)
+y el escalamiento (bloque 105) están a 2 bloques, dentro de la ventana
+de 3, con el mismo actor <code>0x…6c</code>: se correlacionan en
+<strong>un incidente CRÍTICO</strong> con ambas claves como evidencia y
+la acción &quot;preservar evidencia y solicitar pausa al responsable
+autorizado&quot;. Un actor que primero actualiza sin aprobación y luego se
+concede administración sugiere una toma de control; es una
+<strong>hipótesis a confirmar</strong>, no una prueba de extracción de
+fondos.</p>
+<p><strong>Identidad y filtros.</strong> Identidad del log:
+<code>chainId:txHash(minúsculas):logIndex</code>. Se ignoran otro ámbito
+(red o contrato, M05), logs <code>removed</code> (M04), bloques futuros
+y eventos con menos de 3 confirmaciones
+(<code>cabeza − bloque + 1 ≥ 3</code>, M03); el mismo log recibido dos
+veces no duplica (M02); señales a más de 3 bloques no se correlacionan
+(M08). Un cambio aprobado dentro de su ventana no alerta (M06); con
+actor conocido fuera de la ventana sí (M07).</p>
+<p><strong>Bitácora y checkpoint (T7).</strong>
+<code>crearBitacora</code> encadena cada evento con SHA-256 sobre JSON
+canónico <code>{indice, anterior, evento}</code>.
+<code>verificarBitacora</code> compara primero la cantidad
+(<code>LONGITUD</code>), luego índice, enlace anterior y hash
+recalculado (<code>CADENA</code>) y al final el cierre con
+<code>ultimoHash</code> (<code>CHECKPOINT</code>).</p>
+<table>
+<thead>
+<tr class="header">
+<th>Manipulación</th>
+<th>Resultado</th>
+<th>Prueba</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Sin alterar</td>
+<td><code>OK</code> (6 registros)</td>
+<td>B01</td>
+</tr>
+<tr class="even">
+<td>Modificar un evento</td>
+<td><code>CADENA</code></td>
+<td>B02</td>
+</tr>
+<tr class="odd">
+<td>Reordenar registros</td>
+<td><code>CADENA</code></td>
+<td>B03</td>
+</tr>
+<tr class="even">
+<td>Truncar el final</td>
+<td><code>LONGITUD</code></td>
+<td>B04</td>
+</tr>
+<tr class="odd">
+<td>Rehacer toda la cadena de hashes con un evento cambiado</td>
+<td><code>CHECKPOINT</code> (el cierre ya no coincide con el testigo
+original)</td>
+<td>B05</td>
+</tr>
+<tr class="even">
+<td>Reemplazar <strong>log y checkpoint juntos</strong></td>
+<td><code>OK</code> — <strong>no se detecta</strong> (conclusión por
+diseño, no probada por el repositorio; B05 prueba el caso
+contrario)</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Límites del monitor.</strong> Usa entradas preparadas y no un
+<em>parser</em> de proveedores; la cabeza es un dato fijo; no persiste
+estado ni trata reorganizaciones más allá de <code>removed</code> y de
+las confirmaciones; las reglas son estáticas (cuatro códigos); la
+correlación solo cubre la pareja actualización + escalamiento;
+<strong>no ejecuta ninguna acción administrativa</strong> (no pausa por
+sí solo); y una alerta no demuestra por sí sola extracción de
+fondos.</p>
+<p><strong>Custodia del checkpoint.</strong> El checkpoint de
+<code>evidencias/</code> está junto a la bitácora porque es un
+ejercicio. Guardarlos juntos <strong>no impide</strong> una reescritura
+coordinada: la verificación contrasta la bitácora con el testigo y, si
+ambos se reemplazan a la vez, el resultado sería <code>OK</code>
+(conclusión de diseño que el repositorio no prueba; B05 solo cubre
+reescribir hashes sin cambiar el checkpoint). En una operación real debe
+custodiarse fuera del control de quien pueda modificar la bitácora: otro
+custodio, copia de solo anexado o WORM, firma de quien emite el testigo
+y, si se justifica, anclaje periódico en una fuente externa. Además, la
+bitácora no es una <em>blockchain</em> y el <em>hash</em> no acredita al
+autor sin firmas.</p>
+<hr />
+<h2 id="9-respuesta-y-gobierno-de-cambios">9. Respuesta y gobierno de
+cambios</h2>
+<p>El procedimiento completo está en <a href="RESPUESTA.md"><code>docs/RESPUESTA.md</code></a> (sección
+&quot;Aplicación al caso CacaoAndes&quot;): cronología con hechos e hipótesis,
+responsables, preservación, pausa, recuperación y aviso simulado.</p>
+<p><strong>Resumen.</strong> (1) <em>Detección:</em> incidente crítico
+del monitor en los bloques 103–105. (2) <em>Preservación antes de
+cambiar nada:</em> código y versiones, parámetros, estado de saldos y
+obligaciones, recibos, alertas, bitácora y checkpoint, con SHA-256 y
+responsable. (3) <em>Contención:</em> seguridad ejecuta
+<code>pausar()</code> (recibo conservado; el monitor no lo hace). (4)
+<em>Recuperación:</em> causa identificada, corrección revisada por una
+persona independiente, 61 pruebas correctas, respaldo verificado
+(balance ≥ obligaciones y suma de saldos), roles revisados, <strong>dos
+aprobaciones</strong> documentadas y <strong>demora ordinaria de 24
+horas</strong> para cambios relevantes; la reanudación la ejecuta
+seguridad y se comprueba el retiro legítimo de la víctima. (5)
+<em>Seguimiento:</em> observación de nuevas operaciones y cierre con
+riesgos aceptados por el comité.</p>
+<p><strong>Distinción importante.</strong> Las dos aprobaciones y la
+demora de 24 horas son una <strong>propuesta de gobierno
+documental</strong>. <strong>No</strong> hay
+<code>TimelockController</code> ni multifirma desplegados: en la EVM
+solo existen <code>DEFAULT_ADMIN_ROLE</code> y <code>PAUSADOR</code>. La
+pausa de emergencia puede ser inmediata, pero no concede facultad de
+retirar fondos ni de alterar código. Las bóvedas son contratos
+independientes e inmutables, sin <em>upgrade</em>; cualquier migración
+exigiría un diseño que preserve los derechos de los titulares.</p>
+<hr />
+<h2 id="10-condiciones-para-continuar-y-medidas-pendientes">10.
+Condiciones para continuar y medidas pendientes</h2>
+<p><strong>Medidas priorizadas antes de operar fuera del
+laboratorio</strong></p>
+<ol type="1">
+<li><strong>Administración de roles.</strong> Hoy el administrador
+concede y revoca <code>PAUSADOR</code> sin demora ni cuórum. Poner
+<code>DEFAULT_ADMIN_ROLE</code> en una multifirma con <em>timelock</em>
+(y valorar el cambio de administrador con demora, p. ej.
+<code>AccessControlDefaultAdminRules</code>), registrar cada concesión y
+revisar los roles periódicamente. Separar personas e infraestructura
+entre administración y seguridad; una separación de direcciones no es
+separación de funciones.</li>
+<li><strong>Custodia del checkpoint y de la evidencia.</strong>
+Almacenar el testigo fuera del alcance de quien opere la bitácora
+(custodio distinto, copia inmutable, firma), con procedimiento de
+verificación periódica y de recuperación.</li>
+<li><strong>Dependencias de valoración.</strong> Antes de cualquier
+crédito: controles en el contrato consumidor (vigencia, desviación,
+profundidad, límites por bloque), demostración de independencia real de
+los proveedores y pruebas con precios extremos. Mientras tanto, la
+valoración no autoriza préstamos.</li>
+<li><strong>Frontend, RPC y wallet.</strong> Verificar el origen y la
+integridad del frontend publicado, validar red y cuenta en cada firma,
+persistir y consumir nonces, y probar la visualización de la transacción
+en la wallet (evitar firma a ciegas). Validar la coherencia de
+respuestas del RPC y tener alternativas.</li>
+<li><strong>Monitor de producción.</strong> Persistencia del estado,
+tratamiento de reorganizaciones, <em>parser</em> de proveedores, alertas
+con responsables reales y pruebas de disponibilidad del propio
+monitor.</li>
+</ol>
+<p><strong>Condiciones de aprobación del piloto (propuesta):</strong>
+revisión independiente de la versión corregida; 61 pruebas correctas
+desde una carpeta limpia; evidencias preservadas y verificadas; roles
+revisados; las medidas 1 a 4 resueltas o aceptadas por escrito por el
+comité con su responsable y fecha; y una nueva evaluación si cambia el
+código, el compilador o las dependencias.</p>
+<p><strong>Reflexión.</strong> Las pruebas verdes enseñan que el código
+cumple un contrato, no que el sistema es seguro. Los tres defectos
+iniciales se corrigen con un orden de operaciones, una autorización y
+una validación; los riesgos más difíciles son organizacionales: quién
+puede cambiar roles, quién custodia el testigo, quién decide reanudar.
+El resultado es alentador para el laboratorio y insuficiente para
+autorizar fondos reales.</p>
+<hr />
+<h2 id="11-matriz-de-evidencia">11. Matriz de evidencia</h2>
+<p>Los archivos están en <code>evidencias/</code> (misma sesión; los
+hashes y las cuentas cambian entre sesiones, los resultados no).
+<em>Local</em> = recibos de la EVM; <em>preparada</em> = datos de
+<code>escenarios.json</code>; <em>sintética</em> = eventos del
+monitor.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Afirmación</th>
+<th>Prueba</th>
+<th>Archivo y campo</th>
+<th>Resultado y límite</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>La reentrada vacía la bóveda vulnerable</td>
+<td>A01</td>
+<td><code>resultados.json</code> (A01); <code>demostracion.json</code> →
+<code>vulnerable</code>; recibo &quot;Reentrada vulnerable&quot;</td>
+<td>Receptor 4,0 con aporte 0,8; saldo de la víctima 3,2 sin respaldo.
+<em>Local.</em></td>
+</tr>
+<tr class="even">
+<td>Cualquiera pausa la vulnerable</td>
+<td>A02</td>
+<td><code>resultados.json</code> (A02)</td>
+<td><code>pausado = true</code>. <em>Local.</em></td>
+</tr>
+<tr class="odd">
+<td>La vulnerable acepta depósito cero</td>
+<td>A03</td>
+<td><code>resultados.json</code> (A03)</td>
+<td>Estatus 1, saldos 0. <em>Local.</em></td>
+</tr>
+<tr class="even">
+<td>T1: depósito válido, cero rechazado</td>
+<td>A04, A05</td>
+<td><code>resultados.json</code>; recibo &quot;Depósito víctima corregida&quot; (1
+evento)</td>
+<td><code>CantidadCero</code>; obligaciones sin cambio.
+<em>Local.</em></td>
+</tr>
+<tr class="odd">
+<td>T2: retiro único con CEI</td>
+<td>A06, A07, A08</td>
+<td><code>demostracion.json</code> →
+<code>corregida.despuesCallback</code></td>
+<td>Durante el callback saldo 0 y obligaciones 3,2. <em>Local.</em></td>
+</tr>
+<tr class="even">
+<td>T2: falla de transferencia revierte todo</td>
+<td>A09, A10</td>
+<td><code>resultados.json</code></td>
+<td>Estado idéntico; derecho conservado. <em>Local.</em></td>
+</tr>
+<tr class="odd">
+<td>T3: solo <code>PAUSADOR</code> pausa y reanuda</td>
+<td>A11 a A15</td>
+<td><code>resultados.json</code>; recibos de pausa, contención y
+recuperación</td>
+<td>Rechazo con <code>AccessControlUnauthorizedAccount</code>. El
+administrador sigue pudiendo gestionar roles.</td>
+</tr>
+<tr class="even">
+<td>Invariantes en doce pasos</td>
+<td>A16</td>
+<td><code>resultados.json</code> (A16) → activos 0,11 = total =
+suma</td>
+<td>Regresión determinista, no <em>fuzzing</em>.</td>
+</tr>
+<tr class="odd">
+<td>Recuperación de la víctima</td>
+<td>A14, recibos 6–8</td>
+<td><code>demostracion.json</code> → <code>corregida.final</code>;
+<code>recibos.json</code></td>
+<td>Víctima recupera 3,2; balance y obligaciones 0. <em>Local.</em></td>
+</tr>
+<tr class="even">
+<td>T4: referencia aceptada, spot alterado bloqueado</td>
+<td>O01, O08</td>
+<td><code>demostracion.json</code> → <code>oraculo</code></td>
+<td><code>OK</code> 250 / <code>DESVIACION</code>.
+<em>Preparada.</em></td>
+</tr>
+<tr class="odd">
+<td>Crédito 12.500 frente a 22.500</td>
+<td>O10</td>
+<td><code>demostracion.json</code> →
+<code>valoracionIlustrativa</code></td>
+<td>Cálculo ilustrativo; sin mercado ni préstamo.</td>
+</tr>
+<tr class="even">
+<td>Liquidez temporal no cambia la decisión</td>
+<td>O10</td>
+<td><code>resultados.json</code> (O10)</td>
+<td>Resultado idéntico con 1 y 1.000.000.000.</td>
+</tr>
+<tr class="odd">
+<td>Fronteras de 60 s y 10 % inclusivas</td>
+<td>O09</td>
+<td><code>resultados.json</code></td>
+<td>Frontera acepta, +1 rechaza. <em>Preparada.</em></td>
+</tr>
+<tr class="even">
+<td>T5: solicitud legítima aceptada</td>
+<td>D01, D02</td>
+<td><code>demostracion.json</code> → <code>solicitud</code></td>
+<td>Resumen en cadenas. <em>Preparada.</em></td>
+</tr>
+<tr class="odd">
+<td>T5: rechazos por contexto, secretos e intención</td>
+<td>D03 a D14</td>
+<td><code>resultados.json</code></td>
+<td>No firma ni consume nonces.</td>
+</tr>
+<tr class="even">
+<td>T6: 4 alertas y 1 incidente</td>
+<td>M01 a M08</td>
+<td><code>alertas.json</code></td>
+<td>Eventos <em>sintéticos</em>, no recibos de la bóveda.</td>
+</tr>
+<tr class="odd">
+<td>T7: cadena y checkpoint</td>
+<td>B01 a B05</td>
+<td><code>bitacora.json</code>, <code>checkpoint.json</code></td>
+<td>Reescritura coordinada de log y checkpoint no detectada por diseño
+(análisis, no prueba).</td>
+</tr>
+<tr class="even">
+<td>Estado inicial 4/53</td>
+<td>—</td>
+<td>Salida de consola de la primera ejecución</td>
+<td>Antes de T1–T7 (captura de pantalla de la sesión; no es un archivo
+de <code>evidencias/</code>).</td>
+</tr>
+<tr class="odd">
+<td>61 pruebas automáticas</td>
+<td>todas</td>
+<td><code>pruebas.txt</code> (TAP)</td>
+<td><code># pass 61</code>, <code># fail 0</code>.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="12-cómo-reproducir">12. Cómo reproducir</h2>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">node</span> <span class="at">--version</span>                         <span class="co"># se usó v26.14.0 (el README pide 24)</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">npm.cmd</span> ci <span class="at">--ignore-scripts</span>            <span class="co"># en PowerShell de Windows</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">node</span> scripts/diagnostico.mjs           <span class="co"># 8/8</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ex">node</span> scripts/compilar.mjs</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="ex">node</span> scripts/ejecutar.mjs              <span class="co"># 53/53 y escribe salidas/ (seis JSON)</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="ex">node</span> <span class="at">--test</span> test/<span class="pp">*</span>.test.mjs            <span class="co"># 61/61</span></span></code></pre></div>
+<hr />
+<h2 id="13-referencias-y-versiones">13. Referencias y versiones</h2>
+<p>Versiones: Node.js v26.14.0, npm 11.21.3, solc 0.8.30, Hardhat 3.0.9,
+ethers 6.15.0, OpenZeppelin Contracts 5.4.0, EVM
+<code>shanghai</code>.</p>
+<ul>
+<li>Reyes, I. (2026). <em>Auditoría de Smart Contracts y Seguridad de
+Plataformas Blockchain</em>; <em>Verificación de propiedades en
+contratos inteligentes</em> (Saber más). Material docente de la semana
+3. UIDE / EIG Campus.</li>
+<li>Solidity Team. <em>Security considerations</em>, v0.8.30: reentrada,
+llamadas externas y patrón Checks-Effects-Interactions. <a href="https://docs.soliditylang.org/en/v0.8.30/security-considerations.html">https://docs.soliditylang.org/en/v0.8.30/security-considerations.html</a></li>
+<li>OpenZeppelin. <em>Contracts 5.x</em>: <code>Pausable</code>,
+<code>ReentrancyGuard</code> (<a href="https://docs.openzeppelin.com/contracts/5.x/api/utils">https://docs.openzeppelin.com/contracts/5.x/api/utils</a>)
+y <em>Access control</em> (<a href="https://docs.openzeppelin.com/contracts/5.x/access-control">https://docs.openzeppelin.com/contracts/5.x/access-control</a>).</li>
+<li>OpenZeppelin (2026). <em>Four Layers of DeFi Risk</em>. <a href="https://www.openzeppelin.com/news/four-layers-of-defi-risk">https://www.openzeppelin.com/news/four-layers-of-defi-risk</a></li>
+<li>Chainalysis. <em>Euler Finance flash loan attack</em> (2023). <a href="https://www.chainalysis.com/blog/euler-finance-flash-loan-attack/">https://www.chainalysis.com/blog/euler-finance-flash-loan-attack/</a></li>
+<li>Vogelsteller, F., et al. <em>EIP-1193, Ethereum Provider JavaScript
+API</em>. <a href="https://eips.ethereum.org/EIPS/eip-1193">https://eips.ethereum.org/EIPS/eip-1193</a></li>
+<li>Nomic Foundation. <em>Hardhat 3, Network management</em>. <a href="https://hardhat.org/docs/explanations/network-management">https://hardhat.org/docs/explanations/network-management</a></li>
+<li>ethers. <em>Documentation v6</em>. <a href="https://docs.ethers.org/v6/single-page/">https://docs.ethers.org/v6/single-page/</a></li>
+<li>Chainlink. <em>Data feeds API reference</em>: decimales y
+<code>updatedAt</code> como datos que interpreta el consumidor. <a href="https://docs.chain.link/data-feeds/api-reference">https://docs.chain.link/data-feeds/api-reference</a></li>
+<li>Nelson, A., Rekhi, S., Souppaya, M., y Scarfone, K. (2025). <em>NIST
+SP 800-61 Rev. 3</em>. <a href="https://csrc.nist.gov/pubs/sp/800/61/r3/final">https://csrc.nist.gov/pubs/sp/800/61/r3/final</a></li>
+<li>NIST (2024). <em>Cybersecurity Framework 2.0</em>. <a href="https://www.nist.gov/cyberframework">https://www.nist.gov/cyberframework</a></li>
+<li>Fundación Ethereum (2026). <em>Firma clara</em> (ERC-7730). <a href="https://clearsigning.org">https://clearsigning.org</a></li>
+<li>MediRuta (laboratorio guiado de la semana 3): procedimiento de
+referencia adaptado a CacaoAndes.</li>
+<li>Rúbrica institucional (<code>docs/Rubrica_institucional.png</code>):
+cuatro criterios sobre 40 puntos.</li>
+</ul>
+</body>
+</html>
